@@ -89,6 +89,21 @@ install_app() {
         INSERT INTO properties VALUES ('$APP_ID', 'command', '/usr/bin/mesquite -l $APP_ID -c file://$EXT/app/');
         INSERT INTO properties VALUES ('$APP_ID', 'unloadPolicy', 'unloadOnPause');
     " && log "app registered" || log "app registration FAILED"
+    remove_old_app
+}
+
+# The app from before the rename (kindle-vikunja), if its "Uninstall fullscreen app"
+# was never run. Its files are gone, so whenever appmgrd tries to start it, the Kindle
+# shows an "application failed" alert on top of the kiosk.
+OLD_APP_ID=com.kindlevikunja.kiosk
+remove_old_app() {
+    if [ -n "$(sqlite3 "$APPREG" "SELECT 1 FROM handlerIds WHERE handlerId = '$OLD_APP_ID';")" ]; then
+        sqlite3 "$APPREG" "
+            DELETE FROM properties WHERE handlerId = '$OLD_APP_ID';
+            DELETE FROM handlerIds WHERE handlerId = '$OLD_APP_ID';
+        " && log "removed the old app $OLD_APP_ID"
+    fi
+    rm -rf "/var/local/mesquite/$OLD_APP_ID"
 }
 
 uninstall_app() {

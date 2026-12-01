@@ -277,6 +277,9 @@ The project used to be called *kindle-vikunja*. To switch an existing setup:
   `kindle-vikunja` container is removed and port 8080 is free.
 - **Kindle:**
   1. In KUAL, run the old extension's *Stop* and *Uninstall fullscreen app*.
+     (If you forget the uninstall, the Kindle can later pop up an
+     "application failed" alert for the old app over the kiosk. *Start
+     fullscreen* now removes the old app's registration by itself.)
   2. Delete `extensions/vikunja/`.
   3. Copy `kindle/extensions/kindlehome/` to `extensions/kindlehome/`.
   4. Your old `config.sh` can be copied over unchanged, since the setting
